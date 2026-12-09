@@ -1,4 +1,5 @@
 using Business.Commands;
+using Business.Queries;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
@@ -32,6 +33,15 @@ namespace Main.Controllers
       _logger.LogInformation("Event added succesfuly.");
 
       return Ok();
+    }
+
+    [HttpGet]
+    [Route("all")]
+    public async Task<IActionResult> GetAllEvents()
+    {
+      var events = await _mediator.Send(new GetAllEventsQuery());
+
+      return Ok(events);
     }
   }
 }
