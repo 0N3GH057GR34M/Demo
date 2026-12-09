@@ -51,7 +51,7 @@ namespace Tests.Services
       _mockHttpClientFactory.VerifyAll();
       _mockHttpClient.VerifyAll();
 
-      Assert.IsTrue(result);
+      Assert.That(result, Is.True);
     }
   }
 }

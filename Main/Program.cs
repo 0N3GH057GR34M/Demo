@@ -8,7 +8,6 @@ using Data.Interfaces;
 using Domain.Entities;
 using Domain.Models;
 using FluentValidation;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
