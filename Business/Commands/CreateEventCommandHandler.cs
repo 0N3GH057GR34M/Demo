@@ -5,7 +5,6 @@ using Domain.Enums;
 using Domain.Models;
 using FluentValidation;
 using MediatR;
-using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 
 namespace Business.Commands
 {
