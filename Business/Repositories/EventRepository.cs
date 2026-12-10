@@ -15,35 +15,34 @@ namespace Business.Repositories
 
       _context = context;
     }
-    public  async Task CreateAsync(EventEntity entity)
+    public async Task CreateAsync(EventEntity entity)
     {
       ArgumentNullException.ThrowIfNull(entity);
-
       await _context.AddAsync(entity);
       _context.SaveChanges();
     }
 
-    public void Delete(EventEntity entity)
+    public async Task DeleteAsync(Guid id)
     {
+      ArgumentNullException.ThrowIfNull(id);
+      var entity = _context.Events.FirstOrDefault(x => x.Id == id);
       ArgumentNullException.ThrowIfNull(entity);
-
       _context.Remove(entity);
-      _context.SaveChanges();
+      await _context.SaveChangesAsync();
     }
 
     public async Task<IEnumerable<EventEntity>> GetAsync(Expression<Func<EventEntity, bool>>? predicate = null)
     {
-      return predicate is null ?
+        return predicate is null ?
         await _context.Events.ToListAsync() :
         await _context.Events.Where(predicate).ToListAsync();
     }
 
-    public void Update(EventEntity entity)
+    public async Task UpdateAsync(EventEntity entity)
     {
       ArgumentNullException.ThrowIfNull(entity);
-
       _context.Update(entity);
-      _context.SaveChanges();
+      await _context.SaveChangesAsync();
     }
   }
 }

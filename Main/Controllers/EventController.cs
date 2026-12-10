@@ -10,7 +10,6 @@ namespace Main.Controllers
   public class EventController : ControllerBase
   {
     private readonly IMediator _mediator;
-
     private readonly ILogger<EventController> _logger;
 
     public EventController(ILogger<EventController> logger, IMediator mediator)
@@ -27,11 +26,8 @@ namespace Main.Controllers
     public async Task<IActionResult> CreateEvent([FromBody] CreateEventCommand command)
     {
       ArgumentNullException.ThrowIfNull(command);
-
       await _mediator.Send(command);
-
       _logger.LogInformation("Event added succesfuly.");
-
       return Ok();
     }
 
@@ -40,8 +36,23 @@ namespace Main.Controllers
     public async Task<IActionResult> GetAllEvents()
     {
       var events = await _mediator.Send(new GetAllEventsQuery());
-
       return Ok(events);
+    }
+
+    [HttpPost]
+    [Route("update")]
+    public async Task<IActionResult> Update([FromBody] UpdateEventCommand command)
+    {
+      await _mediator.Send(command);
+      return Ok();
+    }
+
+    [HttpPost]
+    [Route("delete")]
+    public async Task<IActionResult> Delete([FromBody] Guid id)
+    {
+      await _mediator.Send(new DeleteEventCommand{Id = id});
+      return Ok();
     }
   }
 }

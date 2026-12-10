@@ -17,6 +17,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddScoped<IValidator<CreateEventCommand>, CreateEventCommandValidator>();
+builder.Services.AddScoped<IValidator<UpdateEventCommand>, UpdateEventCommandValidator>();
 
 builder.Services.AddHttpClient();
 
