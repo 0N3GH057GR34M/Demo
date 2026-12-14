@@ -7,10 +7,7 @@ namespace Data;
 public class ApplicationContext : DbContext
 {
   public DbSet<EventEntity> Events { get; set; }
-  public ApplicationContext(DbContextOptions<ApplicationContext> options) : base(options)
-  {
-    Database.EnsureCreated();
-  }
+  public ApplicationContext(DbContextOptions<ApplicationContext> options) : base(options) { }
   protected override void OnModelCreating(ModelBuilder builder)
   {
     base.OnModelCreating(builder);
